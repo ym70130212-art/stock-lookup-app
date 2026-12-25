@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from 'next/server';
 import yahooFinance from 'yahoo-finance2';
 import stockMaster from '../../../data/jp-stocks.json';
@@ -353,7 +354,7 @@ async function fetchConfirmedQuote(symbol: string) {
       }
 
       const firstWithOpen = validQuotes.find(
-        (q) => q.open !== null && q.open !== undefined
+        (q) => q.open !== null && q.open !== undefined && (q.volume ?? 0) > 0
       );
 
       if (!firstWithOpen) {
@@ -498,7 +499,7 @@ async function fetchIntradayQuote(
     }
 
     const firstWithOpen = validQuotes.find(
-      (q) => q.open !== null && q.open !== undefined
+      (q) => q.open !== null && q.open !== undefined && (q.volume ?? 0) > 0
     );
 
     if (!firstWithOpen) {
