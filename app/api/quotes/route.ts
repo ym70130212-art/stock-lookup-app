@@ -498,15 +498,6 @@ async function fetchIntradayQuote(
       throw new Error('当日1分足データなし');
     }
 
-    if (code === '6701') {
-      console.log('[debug:NEC]', JSON.stringify({
-        meta: chart.meta,
-        first10: quoteSeries.slice(0, 10),
-        selected: validQuotes.find(
-          (q) => q.open !== null && q.open !== undefined && (q.volume ?? 0) > 0
-        )
-      }));
-    }
     const firstWithOpen = validQuotes.find(
       (q) => q.open !== null && q.open !== undefined && (q.volume ?? 0) > 0
     );
